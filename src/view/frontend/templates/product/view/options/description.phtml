@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionDescription\Block\Product\View\Options\Description;
+use Magento\Framework\Escaper;
+
+/** @var Description $block */
+/** @var Escaper $escaper */
+
+$optionsDescription = $block->getOptionsDescription();
+?>
+<?php if ($optionsDescription !== ''): ?>
+    <div class="product-options-description prose"><?= /* @noEscape */ $optionsDescription ?></div>
+<?php endif; ?>
+<div hidden data-option-descriptions="<?= $escaper->escapeHtmlAttr($block->getOptionsConfig(), false) ?>"></div>
